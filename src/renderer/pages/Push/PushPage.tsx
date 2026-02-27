@@ -173,6 +173,12 @@ export function PushPage() {
                 addLog('Adding remote origin...');
                 await window.electronAPI!.gitAddRemote(localPath, 'origin', targetRepoUrl);
                 addLog('Remote origin added');
+
+                // Add default .gitignore if not present
+                const gitignorePath = `${localPath}/.gitignore`;
+                const defaultGitignore = "node_modules/\ndist/\nbuild/\n.env\n.DS_Store\n";
+                await window.electronAPI!.writeFile(gitignorePath, defaultGitignore);
+                addLog('Default .gitignore created');
             } else {
                 addLog('Local git repository detected');
                 // Ensure remote matches or add if missing

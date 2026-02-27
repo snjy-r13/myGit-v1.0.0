@@ -17,9 +17,9 @@ export function HomePage() {
     const [stats, setStats] = useState({ repos: 0, stars: 0, commits: 0, issues: 0 });
 
     useEffect(() => {
-        if (!token) return;
+        if (!token || !user) return;
         loadData();
-    }, [token]);
+    }, [token, user]);
 
     const loadData = async () => {
         if (!token || !user) return;

@@ -74,16 +74,40 @@ export function registerSystemIpc(ipcMain: IpcMain, getMainWindow: () => Browser
             const stats = fs.statSync(pathStr);
             if (stats.isFile()) return stats.size;
 
+            let ignoredPatterns: string[] = ['.git', 'node_modules', 'dist', 'build', '.DS_Store'];
+            const gitignorePath = path.join(pathStr, '.gitignore');
+            if (fs.existsSync(gitignorePath)) {
+                const content = fs.readFileSync(gitignorePath, 'utf8');
+                const lines = content.split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+                ignoredPatterns.push(...lines);
+            }
+
+            const isIgnored = (name: string) => {
+                return ignoredPatterns.some(pattern => {
+                    let p = pattern.replace(/\/$/, ''); // remove trailing slash
+                    if (p.startsWith('*')) {
+                        return name.endsWith(p.slice(1));
+                    }
+                    return name === p;
+                });
+            };
+
             let totalSize = 0;
             const calculateDirSize = (dir: string) => {
                 const files = fs.readdirSync(dir);
                 for (const file of files) {
+                    if (isIgnored(file)) continue;
+
                     const filePath = path.join(dir, file);
-                    const fileStats = fs.statSync(filePath);
-                    if (fileStats.isDirectory()) {
-                        calculateDirSize(filePath);
-                    } else {
-                        totalSize += fileStats.size;
+                    try {
+                        const fileStats = fs.statSync(filePath);
+                        if (fileStats.isDirectory()) {
+                            calculateDirSize(filePath);
+                        } else {
+                            totalSize += fileStats.size;
+                        }
+                    } catch (e) {
+                        // ignore unreadable files
                     }
                 }
             };
