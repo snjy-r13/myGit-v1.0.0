@@ -1,0 +1,359 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════
+   NEUBRUTALISM DESIGN SYSTEM — myGit
+   ═══════════════════════════════════════════════ */
+
+:root {
+  --bg-primary: #FFFBF0;
+  --bg-card: #FFFFFF;
+  --bg-dark: #1A1A1A;
+  --bg-dark-card: #2A2A2A;
+  --accent-yellow: #FFE500;
+  --accent-green: #00FF85;
+  --accent-pink: #FF3CAC;
+  --accent-blue: #0057FF;
+  --accent-red: #FF3333;
+  --accent-primary: var(--accent-yellow);
+  --border: #000000;
+  --border-dark: #444444;
+  --text-primary: #0A0A0A;
+  --text-secondary: #555555;
+  --text-dark: #F0F0F0;
+  --shadow: 4px 4px 0px #000000;
+  --shadow-lg: 6px 6px 0px #000000;
+  --shadow-sm: 2px 2px 0px #000000;
+  --shadow-none: 0px 0px 0px #000000;
+  --transition-fast: 80ms ease;
+  --transition-normal: 150ms ease;
+  --transition-slow: 300ms ease-out;
+}
+
+/* Dark mode variables */
+.dark {
+  --bg-primary: #1A1A1A;
+  --bg-card: #2A2A2A;
+  --border: #FFFFFF;
+  --text-primary: #F0F0F0;
+  --text-secondary: #AAAAAA;
+  --shadow: 4px 4px 0px #FFFFFF;
+  --shadow-lg: 6px 6px 0px #FFFFFF;
+  --shadow-sm: 2px 2px 0px #FFFFFF;
+  --shadow-none: 0px 0px 0px #FFFFFF;
+}
+
+/* ── Base Reset ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Syne', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Prevent text selection on UI elements */
+button,
+[role="button"],
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* ── Neubrutalist Utility Classes ── */
+
+/* Card base */
+.neu-card {
+  background: var(--bg-card);
+  border: 3px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.neu-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Button base */
+.neu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 3px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.neu-btn:hover {
+  background: var(--text-primary);
+  color: var(--bg-card);
+}
+
+.neu-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: var(--shadow-none);
+}
+
+/* Primary button variants */
+.neu-btn-yellow {
+  background: var(--accent-yellow);
+}
+
+.neu-btn-yellow:hover {
+  background: var(--text-primary);
+  color: var(--accent-yellow);
+}
+
+.neu-btn-green {
+  background: var(--accent-green);
+}
+
+.neu-btn-green:hover {
+  background: var(--text-primary);
+  color: var(--accent-green);
+}
+
+.neu-btn-pink {
+  background: var(--accent-pink);
+  color: #fff;
+}
+
+.neu-btn-pink:hover {
+  background: var(--text-primary);
+  color: var(--accent-pink);
+}
+
+.neu-btn-blue {
+  background: var(--accent-blue);
+  color: #fff;
+}
+
+.neu-btn-blue:hover {
+  background: var(--text-primary);
+  color: var(--accent-blue);
+}
+
+.neu-btn-danger {
+  background: var(--accent-red);
+  color: #fff;
+}
+
+.neu-btn-danger:hover {
+  background: var(--text-primary);
+  color: var(--accent-red);
+}
+
+/* Input base */
+.neu-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-family: 'Space Mono', monospace;
+  font-size: 14px;
+  border: 3px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  outline: none;
+  transition: outline var(--transition-fast);
+}
+
+.neu-input:focus {
+  outline: 3px solid var(--accent-primary);
+  outline-offset: 0px;
+}
+
+.neu-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* Badge */
+.neu-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border: 2px solid var(--border);
+  background: var(--accent-yellow);
+}
+
+/* Loading stripe animation */
+.neu-loading {
+  background: repeating-linear-gradient(45deg,
+      var(--accent-yellow),
+      var(--accent-yellow) 10px,
+      var(--text-primary) 10px,
+      var(--text-primary) 20px);
+  background-size: 28px 28px;
+  animation: stripe 1s linear infinite;
+}
+
+@keyframes stripe {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 28px 0;
+  }
+}
+
+/* Sidebar styling */
+.sidebar-item {
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  border-left: 4px solid transparent;
+  font-weight: 600;
+}
+
+.sidebar-item:hover {
+  border-left-color: var(--accent-yellow);
+  background: rgba(255, 229, 0, 0.1);
+}
+
+.sidebar-item.active {
+  border-left-color: var(--accent-yellow);
+  background: rgba(255, 229, 0, 0.15);
+  font-weight: 800;
+}
+
+/* Tab styling — folder tab illusion */
+.neu-tab {
+  padding: 10px 20px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border: 3px solid var(--border);
+  border-bottom: none;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  position: relative;
+  top: 3px;
+  transition: all var(--transition-fast);
+}
+
+.neu-tab.active {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  z-index: 1;
+}
+
+.neu-tab:hover:not(.active) {
+  background: rgba(255, 229, 0, 0.15);
+}
+
+/* Typography helpers */
+.font-heading {
+  font-family: 'Archivo Black', sans-serif;
+}
+
+.font-mono {
+  font-family: 'Space Mono', monospace;
+}
+
+.font-body {
+  font-family: 'Syne', sans-serif;
+}
+
+/* Toast notification */
+.neu-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  background: var(--bg-card);
+  border: 3px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  padding: 16px 20px;
+  min-width: 300px;
+  max-width: 420px;
+  animation: slideInUp 0.3s ease-out;
+}
+
+.neu-toast-success {
+  border-left: 6px solid var(--accent-green);
+}
+
+.neu-toast-error {
+  border-left: 6px solid var(--accent-red);
+}
+
+.neu-toast-info {
+  border-left: 6px solid var(--accent-blue);
+}
+
+.neu-toast-warning {
+  border-left: 6px solid var(--accent-yellow);
+}
+
+@keyframes slideInUp {
+  0% {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Drag region for frameless window */
+.drag-region {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-electron/
+release/
+build/
+.env
+*.db
+*.db-journal
+.DS_Store
+Thumbs.db
+dev_session_memory.md
+make-square.ps1
+errors/
+tsc-errors.txt
